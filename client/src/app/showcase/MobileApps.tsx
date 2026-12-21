@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Barcode, ScanLine, Activity, Factory, Wifi, BatteryFull } from "lucide-react";
 import s from "./mobile.module.css";
@@ -79,25 +80,34 @@ function Production(){
 }
 
 export default function MobileApps(){
+  const [interactive,setInteractive]=useState(false);
   const [selected,setSelected]=useState(0);
   const [reset,setReset]=useState(0);
   const {title,color,demo:Demo}=apps[selected];
+  const image = "/visuals/apps/" + ["barcode-generator","stock-audit","fitness","production-tracker"][selected] + ".webp";
   return <section id="mobile-apps" aria-label="Mobile apps" className={s.apps} style={{"--ink":color} as React.CSSProperties}>
     <div className={s.menu}>
       <small>04 INTERACTIVE DEMOS</small>
       <h2>Mobile apps</h2>
-      <p>Pick an app and try it on the phone below. All data is simulated.</p>
-      {apps.map(({title:name,icon:Icon,description},i)=><button key={name} aria-pressed={selected===i} onClick={()=>setSelected(i)}>
+      <p>Choose an app to see its screen design or try a demo with sample data.</p>
+      {apps.map(({title:name,icon:Icon,description},i)=><button key={name} aria-pressed={selected===i} onClick={()=>{setSelected(i);setInteractive(false)}}>
         <Icon size={24} aria-hidden="true"/><span>{name}{selected===i&&<small>{description}</small>}</span>
       </button>)}
     </div>
     <div className={s.stage}>
-      <div className={s.phone}>
+      <div className={s.switcher} role="group" aria-label="Preview mode">
+        <button aria-pressed={!interactive} onClick={()=>setInteractive(false)}>App design</button>
+        <button aria-pressed={interactive} onClick={()=>setInteractive(true)}>Try demo</button>
+      </div>
+      {!interactive ? <a href={image} target="_blank" rel="noopener noreferrer" className={s.preview} aria-label={"Open full-size " + title + " concept in a new tab"}>
+        <Image key={image} src={image} alt={title+" mobile interface concept"} width={900} height={1800} unoptimized />
+      </a> : <div className={s.phone}>
         <div className={s.status}>9:41 <Wifi size={15}/><BatteryFull size={18}/></div>
         <h3>{title}</h3>
         <div className={s.screen} key={reset}><Demo/></div>
         <button className={s.reset} onClick={()=>setReset(n=>n+1)}>Reset demo</button>
-      </div>
+      </div>}
+      {!interactive && <a className={s.zoom} href={image} target="_blank" rel="noopener noreferrer">View full size ↗</a>}
     </div>
   </section>;
 }

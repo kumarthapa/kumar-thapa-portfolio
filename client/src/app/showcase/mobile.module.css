@@ -38,3 +38,12 @@
 .ring output{width:140px;height:140px;background:white}
 .phone .reset{display:block;margin:10px auto 0;padding:10px;border:0;background:none;color:var(--ink);text-decoration:underline}
 @media(max-width:800px){.apps{grid-template-columns:minmax(0,1fr);gap:18px}.menu button{padding:14px;font-size:16px}.stage{padding:22px 8px}.phone{padding:12px}.jump a{padding:10px 14px}}
+
+.stage{gap:16px;padding:24px 12px;grid-template-columns:minmax(0,1fr);align-content:center}
+.switcher{display:flex;gap:3px;padding:4px;border-radius:28px;background:#101528a6;color:white}
+.switcher button{border:0;background:none;color:white;padding:10px 16px;border-radius:24px;font:600 14px/1.4 Arial,sans-serif}
+.switcher button[aria-pressed=true]{background:white;color:var(--ink)}
+.preview{display:block;width:min(100%,346px);background:#10141d;border:7px solid #10141d;box-shadow:0 0 0 2px #88909a,0 20px 36px #0a102b55;border-radius:38px;overflow:hidden;cursor:zoom-in}
+.preview img{width:100%;height:auto;display:block}
+.stage .zoom{color:white;font:600 14px/1.5 Arial,sans-serif;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.menu>small,.menu>h2,.menu>p{grid-column:1/-1}.menu button{margin:0;display:grid;align-content:start;gap:6px;font-size:14px}.menu button small{display:none}.menu p{margin:0 0 10px}}
