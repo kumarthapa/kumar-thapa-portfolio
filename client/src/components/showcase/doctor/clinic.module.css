@@ -40,3 +40,29 @@
 .hero figure{animation:enter .6s ease-out}
 @keyframes enter{from{opacity:0;transform:translateY(14px)}}
 }
+
+.site .more{display:inline-block;margin:14px;color:#006c64;text-decoration:underline;text-underline-offset:5px}
+.cards{align-items:stretch}
+.cards article:nth-child(even){background:#fff;border:1px solid #d1e4de}
+.band,.faq{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:clamp(24px,5vw,80px);margin:44px 0}
+.band{background:#103346;color:white;border-radius:28px;padding:clamp(24px,5vw,66px)}
+.band h2,.band h3{color:white}
+.band p{color:#d5e7ec;font-size:17px}
+.band small{color:#91e6cc}
+.band .button{background:#a9f0da;color:#103346}
+.band .button:hover{background:white}
+.faq{align-items:start}
+.faq details{border-bottom:1px solid #bfd7d1;padding:18px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px}
+.faq p,.visit p{margin:16px 0 0;font-size:16px}
+.timeline{border-left:2px solid #98cbc1;margin:32px 8px}
+.timeline p{position:relative;padding-left:24px;max-width:none}
+.timeline p:before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;background:#006c64;border-radius:50%}
+.list{margin-bottom:36px}
+.list label{display:flex;gap:14px;align-items:center;border-bottom:1px solid #d1e4de;padding:14px 0;cursor:pointer}
+.list input{width:20px;height:20px;accent-color:#006c64;flex:none}
+.list label:has(:checked){text-decoration:line-through;color:#47675f}
+.visit{margin-bottom:32px}
+.visit>a{justify-self:start}
+.site h2,.lower{scroll-margin-top:80px}
+@media(max-width:760px){.band,.faq{grid-template-columns:1fr;gap:16px}.band h3{font-size:24px}}
