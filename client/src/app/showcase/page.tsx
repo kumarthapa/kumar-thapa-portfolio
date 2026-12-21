@@ -1,3 +1,5 @@
+import MobileApps from "./MobileApps";
+import s from "./mobile.module.css";
 import type { Metadata } from "next";
 import { WorkGallery } from "@/components/portfolio/WorkGallery";
 import { CallToAction } from "@/components/portfolio/CallToAction";
@@ -5,9 +7,9 @@ import { PageIntro } from "@/components/portfolio/PageIntro";
 import { AssetImage } from "@/components/portfolio/AssetImage";
 import { visuals } from "@/content/visuals";
 export const metadata: Metadata = {
-  title: "Website showcase — Kumar Thapa",
+  title: "Mobile app & website showcase — Kumar Thapa",
   description:
-    "Seven original interactive website concepts for healthcare, wellness, restaurants, hospitality, retail, SaaS, and outdoor experiences.",
+    "Try four mobile app demos and seven interactive websites.",
 };
 export default function ShowcasePage() {
   return (
@@ -22,8 +24,8 @@ export default function ShowcasePage() {
               <span>Beautifully online.</span>
             </>
           }
-          description="Every industry has its own story. These original website concepts show how design, content, and thoughtful interactions can bring yours to life."
-          note="Seven fictional brands · Original designs · Interactive demos"
+          description="Explore mobile apps for retail, manufacturing and fitness alongside seven interactive websites."
+          note="4 mobile apps · 7 websites"
           visual={
             <div className="showcase-intro-images">
               <AssetImage
@@ -42,7 +44,12 @@ export default function ShowcasePage() {
             </div>
           }
         />
-        <WorkGallery kind="showcase" />
+        <nav className={s.jump} aria-label="Showcase sections">
+          <a href="#mobile-apps">Mobile apps (4)</a>
+          <a href="#websites">Websites (7)</a>
+        </nav>
+        <MobileApps />
+        <div className={s.web} id="websites"><WorkGallery kind="showcase" /></div>
         <CallToAction />
       </div>
     </main>
