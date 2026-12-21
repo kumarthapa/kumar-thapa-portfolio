@@ -8,7 +8,9 @@ import { HotelDemo } from "@/components/showcase/HotelDemo";
 import { RetailDemo } from "@/components/showcase/RetailDemo";
 import { BusinessDemo } from "@/components/showcase/BusinessDemo";
 import { LifestyleDemo } from "@/components/showcase/LifestyleDemo";
+import Clinic from "@/components/showcase/doctor/Clinic";
 const demos = {
+  doctor: Clinic,
   spa: SpaDemo,
   restaurant: RestaurantDemo,
   hotel: HotelDemo,
@@ -31,6 +33,7 @@ export async function generateMetadata({
       ? showcase.brand + " — " + showcase.category + " website concept"
       : "Showcase not found",
     description: showcase?.description,
+    robots: slug === "doctor" ? { index: false } : undefined,
   };
 }
 export default async function ShowcaseDemoPage({

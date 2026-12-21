@@ -129,7 +129,7 @@ export default function Home() {
             </div>
             <div>
               <p>
-                Six original website concepts. Six different personalities. Open
+                Seven original website concepts. Seven different personalities. Open
                 a demo and see what your next chapter could look like.
               </p>
               <Link className="text-link" href="/showcase">

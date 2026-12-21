@@ -7,7 +7,7 @@ import { visuals } from "@/content/visuals";
 export const metadata: Metadata = {
   title: "Website showcase — Kumar Thapa",
   description:
-    "Six original interactive website concepts for wellness, restaurants, hospitality, retail, SaaS, and outdoor experiences.",
+    "Seven original interactive website concepts for healthcare, wellness, restaurants, hospitality, retail, SaaS, and outdoor experiences.",
 };
 export default function ShowcasePage() {
   return (
@@ -23,7 +23,7 @@ export default function ShowcasePage() {
             </>
           }
           description="Every industry has its own story. These original website concepts show how design, content, and thoughtful interactions can bring yours to life."
-          note="Six fictional brands · Original designs · Interactive demos"
+          note="Seven fictional brands · Original designs · Interactive demos"
           visual={
             <div className="showcase-intro-images">
               <AssetImage

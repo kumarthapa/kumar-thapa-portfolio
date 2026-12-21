@@ -236,7 +236,7 @@ export type Showcase = {
   visual: VisualAsset;
   visualKey: Extract<
     VisualKey,
-    "spa" | "restaurant" | "hotel" | "retail" | "business" | "lifestyle"
+    "spa" | "restaurant" | "hotel" | "retail" | "business" | "lifestyle" | "doctor"
   >;
   headline: string;
   subtitle: string;
@@ -327,5 +327,18 @@ export const showcases: Showcase[] = [
     headline: "Less scrolling. More wandering.",
     subtitle: "Small groups. Big landscapes.",
     tags: ["Adventure", "Storytelling", "Experiences"],
+  },
+  {
+    slug: "doctor",
+    brand: "Dr Mira Rao",
+    category: "Healthcare",
+    title: "Heart care at your pace.",
+    description: "A cardiology practice with a doctor profile, clinic hours and an interactive appointment preview.",
+    direction: "Calm & personal",
+    visual: visuals.doctor,
+    visualKey: "doctor",
+    headline: "Heart care at your pace.",
+    subtitle: "Cardiology · Bengaluru",
+    tags: ["Healthcare", "Doctor profile", "Appointments"],
   },
 ];

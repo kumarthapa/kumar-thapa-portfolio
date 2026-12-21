@@ -32,7 +32,7 @@ export function DemoChrome({
           Fictional brand · Generated imagery · Sample content and pricing
         </span>
         <Link href="/showcase">
-          Explore all six designs <ArrowUpRight size={14} />
+          Explore all designs <ArrowUpRight size={14} />
         </Link>
       </div>
     </div>

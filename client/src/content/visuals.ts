@@ -164,6 +164,12 @@ export const visuals = {
     alt: "Interlocking lavender glass arches and a lime sphere",
     origin: "generated-concept",
   },
+  doctor: {
+    src: "/visuals/doctor.webp",
+    alt: "Dr Mira Rao, a fictional Bengaluru cardiologist",
+    position: "center 25%",
+    origin: "generated-concept",
+  },
   lifestyle: {
     src: "/visuals/lifestyle.png",
     alt: "A hiker in a mustard jacket looking across a mountain lake at sunrise",
