@@ -9,7 +9,7 @@ import { visuals } from "@/content/visuals";
 export const metadata: Metadata = {
   title: "Mobile app & website showcase — Kumar Thapa",
   description:
-    "Try four mobile app demos and seven interactive websites.",
+    "Explore six mobile app designs and seven interactive websites.",
 };
 export default function ShowcasePage() {
   return (
@@ -24,8 +24,8 @@ export default function ShowcasePage() {
               <span>Beautifully online.</span>
             </>
           }
-          description="Explore mobile apps for retail, manufacturing and fitness alongside seven interactive websites."
-          note="4 mobile apps · 7 websites"
+          description="Explore mobile apps for billing, asset tracking, stock audits, manufacturing and fitness alongside seven interactive websites."
+          note="6 mobile apps · 7 websites"
           visual={
             <div className="showcase-intro-images">
               <AssetImage
@@ -45,7 +45,7 @@ export default function ShowcasePage() {
           }
         />
         <nav className={s.jump} aria-label="Showcase sections">
-          <a href="#mobile-apps">Mobile apps (4)</a>
+          <a href="#mobile-apps">Mobile apps (6)</a>
           <a href="#websites">Websites (7)</a>
         </nav>
         <MobileApps />
