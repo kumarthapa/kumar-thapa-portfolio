@@ -25,3 +25,24 @@
   .jump a { padding: 10px 14px; }
   .stage .screen { width: 84%; }
 }
+
+.appCard { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.appCard .card { flex: 1; }
+.apps .contactButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid #087b49;
+  border-radius: 8px;
+  background: #087b49;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.apps .contactButton:hover { background: #05623a; border-color: #05623a; }
+.apps .contactButton:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; box-shadow: 0 0 0 5px #087b49; }

@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { profile } from "@/content/profile";
+import { buildWhatsAppUrl } from "@/lib/contact-links";
 import s from "./mobile.module.css";
 
 const apps = [
@@ -61,16 +63,32 @@ export default function MobileApps() {
       <div className={s.grid}>
         {apps.map(({ id, title, category, description, alt, color }) => {
           const image = "/visuals/apps/" + id + ".webp";
+          const contactUrl = buildWhatsAppUrl(
+            profile.whatsapp,
+            `Hi Kumar, I saw the ${title} app on your portfolio and would like to know more.`,
+          );
           return (
-            <a key={id} href={image} target="_blank" rel="noopener noreferrer"
-              className={s.card} aria-label={"View full size — " + title}>
-              <div className={s.stage} style={{ backgroundColor: color }}>
-                <Image className={s.screen} src={image} alt={alt} width={800} height={1600} unoptimized />
-              </div>
-              <small>{category}</small>
-              <h3>{title} <ArrowUpRight size={21} aria-hidden="true" /></h3>
-              <p>{description}</p>
-            </a>
+            <article key={id} className={s.appCard}>
+              <a href={image} target="_blank" rel="noopener noreferrer"
+                className={s.card} aria-label={"View full size — " + title}>
+                <div className={s.stage} style={{ backgroundColor: color }}>
+                  <Image className={s.screen} src={image} alt={alt} width={800} height={1600} unoptimized />
+                </div>
+                <small>{category}</small>
+                <h3>{title} <ArrowUpRight size={21} aria-hidden="true" /></h3>
+                <p>{description}</p>
+              </a>
+              <a
+                className={s.contactButton}
+                href={contactUrl ?? "/contact"}
+                target={contactUrl ? "_blank" : undefined}
+                rel={contactUrl ? "noopener noreferrer" : undefined}
+                aria-label={`Contact Us about ${title}${contactUrl ? " on WhatsApp" : ""}`}
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                Contact Us
+              </a>
+            </article>
           );
         })}
       </div>
